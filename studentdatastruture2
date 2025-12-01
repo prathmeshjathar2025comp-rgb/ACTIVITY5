@@ -1,0 +1,55 @@
+#include <stdio.h>
+struct Student {
+    int id;
+    char name[50];
+    char course[50];
+    float fees;
+};
+
+int main() {
+    struct Student s[100], temp;
+    int n = 0, choice, i, j;
+
+    while(1) {
+        printf("\n1)Add student data\n2)Display student data \n3)Sort student data\n4) Exit\nChoice: ");
+        scanf("%d", &choice);
+
+        if(choice == 1) {
+            printf("How many students? ");
+            scanf("%d", &n);
+            for(i = 0; i < n; i++) {
+                printf("\nID: ");
+                scanf("%d", &s[i].id);
+                printf("Name: ");
+                scanf("%s", s[i].name);
+                printf("Course: ");
+                scanf("%s", s[i].course);
+                printf("Fees: ");
+                scanf("%f", &s[i].fees);
+            }
+        }
+        else if(choice == 2) {
+            for(i = 0; i < n; i++) {
+                printf("\nID: %d\nName: %s\nCourse: %s\nFees: %f\n",s[i].id, s[i].name, s[i].course, s[i].fees);
+            }
+        }
+        else if(choice == 3) {
+            for(i = 0; i < n-1; i++) {
+                for(j = i+1; j < n; j++) {
+                    if(s[i].id > s[j].id) {
+                        temp = s[i];
+                        s[i] = s[j];
+                        s[j] = temp;
+           }
+           }
+           }
+            printf("Sorted.\n");
+       }
+        else if(choice == 4) {
+            return 0;
+       }
+        else {
+            printf("Invalid.\n");
+    }
+    }
+    }
